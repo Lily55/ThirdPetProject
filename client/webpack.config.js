@@ -48,7 +48,7 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: "./public/index.html",
     }),
-    new BundleAnalyzerPlugin(),
+    // new BundleAnalyzerPlugin(),
     new StatsWriterPlugin({
       filename: "stats.json",
       stats: {
@@ -65,6 +65,18 @@ module.exports = {
     historyApiFallback: true,
     port: 3000,
     open: true,
+    proxy: [
+      {
+        context: ["/api"],
+        target: "http://localhost:8080",
+        changeOrigin: true,
+      },
+    ],
   },
+  // presets: [
+  //   "@babel/preset-env",
+  //   ["@babel/preset-react", { runtime: "automatic" }],
+  //   "@babel/preset-typescript",
+  // ],
   mode: "development",
 };

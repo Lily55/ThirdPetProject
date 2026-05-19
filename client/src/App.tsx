@@ -1,7 +1,17 @@
+// App.tsx
 import React from "react";
+import { useEffect, useState } from "react";
 
 const App = () => {
-  return <h1>Hello, React + TypeScript + Webpack!</h1>;
+  const [message, setMessage] = useState([]);
+
+  useEffect(() => {
+    fetch("/api/hello")
+      .then((res) => res.json())
+      .then((data) => setMessage(data));
+  }, []);
+
+  return Object.values(message).map((item) => <h1>{item}</h1>);
 };
 
 export default App;
